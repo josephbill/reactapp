@@ -128,3 +128,11 @@ onClick={add(10,20)} // function will be invoked without event happening
                      │ re-render
                      ▼
               UI updates 
+
+
+
+### New additions 
+1. Simulate an api process so that we can utilize a useEffect() : mock API process 
+2. App.jsx : Fetch on mount (fetch users from API) + persist favourites : 
+3. As a result of 2 , I will lift state up i.e. maintaince of favourites -> teamlist to App component 
+4. Clean up function for side effects (WindowWidth.jsx) mount + cleanup 

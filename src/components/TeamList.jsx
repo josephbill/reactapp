@@ -2,19 +2,19 @@ import {useState} from 'react'
 import TeamCard from "./TeamCard";
 import '../App.css'
 
-function TeamList({members}){
-    //this state array keeps track of members favorited 
-    const [favorites, setFavorites] = useState([])
+function TeamList({members,favorites,onToggleFavorite}){
+    // //this state array keeps track of members favorited 
+    // const [favorites, setFavorites] = useState([])
 
-    function toggleFavorite(id){
-        // this function will update the state array favorite 
-        // if the id is included in the array then remove the value :unfavoriting 
-        // if not included then append it (add it)
-        // asynchronous updates 
-        // prev indicates the current value of the state before the update 
-        setFavorites((prev) => prev.includes(id) ? prev.filter((favId) => favId !== id) // removing member
-         : [...prev, id] ) //appending the id to the current favorites array if not in existence 
-    }
+    // function toggleFavorite(id){
+    //     // this function will update the state array favorite 
+    //     // if the id is included in the array then remove the value :unfavoriting 
+    //     // if not included then append it (add it)
+    //     // asynchronous updates 
+    //     // prev indicates the current value of the state before the update 
+    //     setFavorites((prev) => prev.includes(id) ? prev.filter((favId) => favId !== id) // removing member
+    //      : [...prev, id] ) //appending the id to the current favorites array if not in existence 
+    // }
 
     return (
         <section className="team-list">
@@ -31,7 +31,7 @@ function TeamList({members}){
                 member={member} 
                 key={member.id}
                 isFavorite={favorites.includes(member.id)}  
-                onToggleFavorite={() => toggleFavorite(member.id)}
+                onToggleFavorite={() => onToggleFavorite(member.id)}
                 />
             ))}
 
